@@ -43,6 +43,12 @@ python -m src.generate_synthetic --per-class 800
 
 To train with generated examples, use `src.tune` with `--synthetic-data data/synthetic/job_postings.csv`. The script first makes the fixed stratified EMSCAD train/validation/test split, then appends a capped number of generated examples to training only. Validation and test remain EMSCAD-only. Exact generated duplicates of any EMSCAD row are filtered. Compare the report's held-out metrics with the non-augmented run; keep the augmented model only if validation selection and held-out results justify it.
 
+```powershell
+python -m src.tune --synthetic-data data/synthetic/job_postings.csv `
+  --synthetic-per-class 400 --word-iterations 32 --char-iterations 16 `
+  --folds 4 --reports reports/generated/synthetic
+```
+
 Metrics include fake-class precision, recall, F1, average precision, and confusion matrices. A validation-selected threshold is reported separately from the default 0.5 threshold; threshold selection never uses the test set.
 
 ### Measured held-out results
