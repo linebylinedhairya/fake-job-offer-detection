@@ -50,7 +50,17 @@ def show_donut(title: str, labels: list[str], values: list[float], colors: list[
                     key=f"donut-{title.replace(chr(10), '-')}")
 
 
-theme = st.radio("Appearance", ["Dark", "Light"], horizontal=True, index=0, key="appearance")
+theme_col, install_col = st.columns([3, 1], vertical_alignment="center")
+with theme_col:
+    theme = st.radio("Appearance", ["Dark", "Light"], horizontal=True, index=0, key="appearance")
+with install_col:
+    with st.popover("⬇  Install app"):
+        st.markdown("### Keep OfferCheck close")
+        st.caption("OfferCheck is a website, so your browser adds a home-screen shortcut or app window. An internet connection is required.")
+        st.markdown("**iPhone / iPad**\n\nOpen the browser’s Share menu, then choose **Add to Home Screen**.")
+        st.markdown("**Android**\n\nOpen the browser menu (⋮), then choose **Add to Home screen** or **Install app** if shown.")
+        st.markdown("**Desktop**\n\nUse the browser menu to **Install app** if available, or bookmark this page.")
+        st.caption("The wording can vary by browser. OfferCheck does not install software or work offline.")
 dark = theme == "Dark"
 if dark:
     bg, panel, panel2, fg, muted, line = "#100B17", "#191121", "#24192F", "#F6F0FB", "#B9ADC8", "#493752"
