@@ -4,9 +4,10 @@ An explainable, leakage-aware end-semester project using the Employment Scam Aeg
 
 ## Current status
 
-- The project code and tests are present.
-- EMSCAD is not included. Download the public `fake_job_postings.csv` dataset and place it in `data/raw/` (see `data/raw/README.md`).
-- No model metrics are claimed until `python -m src.train` completes on that dataset.
+- EMSCAD v1 was downloaded from the linked public Kaggle release and is kept locally at `data/raw/fake_job_postings.csv`; the raw CSV is not committed.
+- After normalized exact-text duplicate removal, 17,472 of 17,880 rows remained (16,617 real, 855 fake; 408 removed, no conflicting-text groups).
+- The Streamlit demo is deployed at https://fake-job-offer-detection-jshr8elbdniumzu4imoryw.streamlit.app/ .
+- The saved model is selected by validation fake-class F1; test metrics below are held-out results and were not used to select the saved model.
 
 ## Setup (Windows PowerShell)
 
@@ -33,6 +34,20 @@ The pipeline canonicalizes and removes exact duplicate postings before a stratif
 
 Metrics include fake-class precision, recall, F1, average precision, and confusion matrices. A validation-selected threshold is reported separately from the default 0.5 threshold; threshold selection never uses the test set.
 
+### Measured held-out results
+
+After de-duplication, the fixed stratified split used 11,181 training, 2,796 validation, and 3,495 test rows. The table reports fake-class metrics at each model's validation-selected threshold. Confusion matrices use `[[true real, false fake], [missed fake, detected fake]]`.
+
+| Experiment | Fake precision | Fake recall | Fake F1 | Average precision | Confusion matrix |
+|---|---:|---:|---:|---:|---|
+| Logistic Regression | 0.818 | 0.813 | 0.815 | 0.879 | `[[3293, 31], [32, 139]]` |
+| Naive Bayes | 0.425 | 0.480 | 0.451 | 0.404 | `[[3213, 111], [89, 82]]` |
+| Random Forest | 0.835 | 0.708 | 0.766 | 0.842 | `[[3300, 24], [50, 121]]` |
+| Logistic Regression (class weights) | 0.931 | 0.784 | 0.851 | 0.897 | `[[3314, 10], [37, 134]]` |
+| Logistic Regression (random oversampling) | 0.856 | 0.836 | 0.846 | 0.901 | `[[3300, 24], [28, 143]]` |
+
+Validation selected the random-oversampling Logistic Regression model for the saved artifact. Its held-out test result is 0.856 precision, 0.836 recall, and 0.846 F1 for the fake class. This is one EMSCAD split, not evidence of current or multilingual scam detection. Reproduce the run with the command above; the full output is in `reports/generated/evaluation.json` locally.
+
 ## Run the app
 
 ```powershell
@@ -54,3 +69,4 @@ See `docs/IEEE_REPORT_SCAFFOLD.md` for the IEEE-style paper outline and `docs/ME
 ## Limitations
 
 EMSCAD is historical English-language data. In-domain test performance does not establish current scam detection or Hindi/Marathi language understanding. Rule hits are signals for user awareness, not proof of fraud; no rule hits do not mean an offer is safe.
+
