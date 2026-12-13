@@ -1,9 +1,12 @@
 from pathlib import Path
 
 import joblib
+import plotly.graph_objects as go
 import streamlit as st
 
+from src.ai_text_detector import load_ai_detector, score_ai_writing
 from src.pipeline import clean_text
+from src.physical_safety import PHYSICAL_SAFETY_RULES, find_physical_safety_warnings
 from src.warnings import find_language_rule_warnings, find_warning_rules
 
 
@@ -20,6 +23,31 @@ st.set_page_config(
 @st.cache_resource(show_spinner=False)
 def load_model(path: str, modified: float):
     return joblib.load(path)
+
+
+@st.cache_resource(show_spinner=False)
+def load_ai_model():
+    return load_ai_detector()
+
+
+def show_donut(title: str, labels: list[str], values: list[float], colors: list[str]):
+    fig = go.Figure(data=[go.Pie(
+        labels=labels, values=values, hole=.64, sort=False,
+        marker={"colors": colors, "line": {"color": panel, "width": 3}},
+        texttemplate="%{percent}", textposition="inside",
+        hovertemplate="%{label}: %{value}<br>Chart share: %{percent}<extra></extra>",
+        textfont={"color": fg, "size": 11},
+    )])
+    fig.update_layout(
+        height=250, margin={"l": 0, "r": 0, "t": 8, "b": 8},
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+        font={"color": fg, "size": 10},
+        legend={"orientation": "h", "y": -.08, "x": .5, "xanchor": "center"},
+        annotations=[{"text": title.replace("\n", "<br>"), "x": .5, "y": .5,
+                      "showarrow": False, "font": {"color": fg, "size": 10}}],
+    )
+    st.plotly_chart(fig, width="stretch", config={"displayModeBar": False},
+                    key=f"donut-{title.replace(chr(10), '-')}")
 
 
 theme = st.radio("Appearance", ["Dark", "Light"], horizontal=True, index=0, key="appearance")
@@ -154,8 +182,8 @@ st.markdown(
 )
 st.caption("An extra pair of eyes on the wording. It cannot verify an employer or certify an offer as genuine.")
 
-tab_check, tab_languages, tab_guide, tab_practice, tab_about = st.tabs(
-    ["⌕  Check offer", "文  Language rules", "✦  Safety guide", "◉  Practice", "ⓘ  About"]
+tab_check, tab_languages, tab_guide, tab_extra, tab_practice, tab_about = st.tabs(
+    ["⌕  Check offer", "文  Language rules", "✦  Safety guide", "◎  Extra checks", "◉  Practice", "ⓘ  About"]
 )
 
 with tab_check:
@@ -189,10 +217,13 @@ with tab_check:
 
             st.divider()
             st.subheader("Your screening overview")
-            left, right = st.columns([1, 2.2], vertical_alignment="center")
+            left, chart, right = st.columns([.9, 1.15, 2.2], vertical_alignment="center")
             with left:
                 st.metric("Fake-class model score", f"{score:.0%}", delta=band, delta_color="off")
                 st.caption(f"Model decision cutoff: {threshold:.3f}")
+            with chart:
+                show_donut("CLASS\nSCORES", ["Fake class", "Other class"],
+                           [score * 100, (1 - score) * 100], ["#FF5A63", "#8A8494"])
             with right:
                 st.markdown(f"<div class='surface' style='border-left:4px solid {color}'><b style='color:{color}'>{band}</b><br><span>{signal}</span></div>", unsafe_allow_html=True)
                 st.markdown(f"<div class='score-track'><div class='score-fill' style='width:{min(max(score*100,0),100):.1f}%;background:{color}'></div></div>", unsafe_allow_html=True)
@@ -207,6 +238,61 @@ with tab_check:
             else:
                 st.info("No configured phrase matched. The phrase list is limited; no match does not mean safe.")
             st.caption("Phrase matches are transparent rules, separate from the ML score. They are not a model explanation.")
+
+with tab_extra:
+    st.subheader("Extra text checks")
+    check_type = st.radio(
+        "Choose a check", ["AI-writing signal", "Physical-safety wording"],
+        horizontal=True, key="extra_check_type",
+    )
+    extra_text = st.text_area(
+        "Text to review", height=210, key="extra_check_text",
+        placeholder="Paste text to review…", label_visibility="collapsed",
+    )
+    if check_type == "AI-writing signal":
+        st.info("Experimental English-only classifier. First use downloads about 269 MB of model weights; scoring then runs inside this app.")
+        if st.button("◎  Check writing signal", key="check_ai_writing"):
+            if not extra_text.strip():
+                st.warning("Paste some text first.")
+            else:
+                try:
+                    with st.spinner("Loading the local detector and analyzing text…"):
+                        result = score_ai_writing(extra_text, load_ai_model())
+                    score = float(result["ai_score"])
+                    st.markdown("#### AI-writing model signal")
+                    a, b = st.columns([1, 1.4], vertical_alignment="center")
+                    with a:
+                        st.metric("AI-class model score", f"{score:.0%}", delta=str(result["interpretation"]), delta_color="off")
+                        st.caption(f"{result['word_count']} words · {result['segments']} overlapping model segments")
+                    with b:
+                        show_donut("MODEL\nSCORES", ["AI-class score", "Human-class score"],
+                                   [score * 100, float(result["human_score"]) * 100], ["#C48BFF", "#66D5B3"])
+                    st.caption("This chart splits the model’s two class scores. It is not a percentage of words written by AI, proof of authorship, or a reliable verdict. Short, edited, translated, and non-English text can be misclassified.")
+                    st.warning("Do not use this experimental signal to accuse someone or make a hiring, academic, or other consequential decision.")
+                except Exception as exc:
+                    st.error(f"The AI-writing model could not run: {exc}")
+                    st.caption("The other OfferCheck tools do not depend on this model.")
+    else:
+        st.warning("Transparent phrase rules only. These cues do not determine whether a person or job site is physically dangerous.")
+        if st.button("⚑  Check physical-safety wording", key="check_physical_safety"):
+            hits = find_physical_safety_warnings(extra_text)
+            matched = len(hits)
+            total_rules = len(PHYSICAL_SAFETY_RULES)
+            no_match = total_rules - matched
+            c1, c2 = st.columns([1.15, 1], vertical_alignment="center")
+            with c1:
+                show_donut("RULE\nCOVERAGE", ["Categories matched", "No rule match · not clear"],
+                           [matched, no_match], ["#FF5A63", "#817B8A"])
+            with c2:
+                st.metric("Configured categories matched", f"{matched} / {total_rules}")
+                st.caption("This counts phrase-rule categories, not probability or severity.")
+            if hits:
+                st.error("Possible physical-safety wording found. Pause, verify independently, and seek trusted help if worried.")
+                for hit in hits:
+                    st.warning(f"**{hit['category']}** · matched text: “{hit['evidence']}”")
+            else:
+                st.info("No configured physical-safety phrase matched. That does not mean the work or location is safe.")
+            st.caption("If someone is in immediate danger, contact local emergency services. This text checker cannot assess an actual emergency.")
 
             st.markdown("#### ✧  What this tool cannot determine")
             ai_col, harm_col = st.columns(2)
@@ -272,8 +358,10 @@ with tab_about:
     st.markdown("""
     - **English model:** TF-IDF with Logistic Regression, trained on EMSCAD.
     - **Language rules:** small Hindi, Marathi, and Hinglish phrase lists; no multilingual model.
-    - **AI authorship:** not detected. No authorship model is part of this application.
-    - **Physical safety:** not evaluated. The target is fake versus real job-posting labels, not harm severity.
+    - **AI-writing check:** an experimental English classifier whose class scores can be wrong and do not prove authorship.
+    - **Physical-safety check:** explicit phrase rules only; it cannot estimate real-world danger or injury severity.
+    - **AI-writing signal:** an experimental English classifier is available under Extra text checks. Its class scores can be wrong and do not prove authorship.
+    - **Physical-safety wording:** transparent phrase rules are available under Extra text checks. They cannot estimate real-world danger or injury severity.
     """)
     st.markdown("#### Held-out EMSCAD evaluation")
     st.write("Validation-selected Logistic Regression with random oversampling on one held-out test split:")
