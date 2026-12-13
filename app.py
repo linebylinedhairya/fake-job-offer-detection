@@ -36,7 +36,13 @@ st.markdown(
     <style>
     :root {{ color-scheme: {'dark' if dark else 'light'}; --primary-color:{accent}; --st-color-primary:{accent}; }}
     [data-testid="stAppViewContainer"], [data-testid="stHeader"] {{background:{bg}; color:{fg};}}
-    [data-testid="stAppViewContainer"] {{background:{bg};}}
+    [data-testid="stAppViewContainer"] {{background:{bg}; background-image:
+       radial-gradient(1px 1px at 24px 32px, color-mix(in srgb, {accent} 72%, transparent) 50%, transparent 100%),
+       radial-gradient(1px 1px at 140px 170px, color-mix(in srgb, {warm} 70%, transparent) 50%, transparent 100%),
+       radial-gradient(1px 1px at 285px 80px, color-mix(in srgb, {accent} 65%, transparent) 50%, transparent 100%),
+       radial-gradient(ellipse at 88% 8%, color-mix(in srgb, {accent2} 20%, transparent), transparent 34%),
+       radial-gradient(ellipse at 8% 58%, color-mix(in srgb, {warm} 10%, transparent), transparent 28%);
+       background-size:360px 280px, 420px 340px, 510px 390px, 100% 100%, 100% 100%; background-attachment:fixed;}}
     [data-testid="stHeader"] {{background:transparent;}}
     .block-container {{max-width:1120px; padding-top:1rem; padding-bottom:4rem;}}
     .hero {{position:relative; display:flex; align-items:stretch; gap:2rem; overflow:hidden;
@@ -48,28 +54,38 @@ st.markdown(
     .hero-mark {{width:180px; min-width:150px; border-left:1px solid {line}; padding:1rem 0 1rem 1.4rem;
        display:flex; flex-direction:column; justify-content:center; color:{muted}; font: .74rem 'Courier New', monospace; letter-spacing:.08em;}}
     .hero-mark strong {{font: 2.8rem Georgia,serif; letter-spacing:-.07em; color:{accent}; display:block; margin-bottom:.35rem;}}
-    .cube-wrap {{position:relative; width:106px; height:88px; margin:0 auto .4rem; perspective:620px;}}
-    .cube {{position:absolute; width:50px; height:50px; top:17px; left:28px; transform-style:preserve-3d;
-       transform:rotateX(-25deg) rotateY(35deg); animation:cubeTurn 22s linear infinite;}}
-    .cube-face {{position:absolute; width:50px; height:50px; border:1px solid {accent};
-       background:color-mix(in srgb, {accent} 18%, {panel}); box-shadow:inset 0 0 18px color-mix(in srgb, {accent2} 30%, transparent);}}
-    .cube-front {{transform:translateZ(25px);}}
-    .cube-back {{transform:rotateY(180deg) translateZ(25px);}}
-    .cube-right {{transform:rotateY(90deg) translateZ(25px); background:color-mix(in srgb, {accent2} 25%, {panel});}}
-    .cube-left {{transform:rotateY(-90deg) translateZ(25px);}}
-    .cube-top {{transform:rotateX(90deg) translateZ(25px); background:color-mix(in srgb, {warm} 24%, {panel});}}
-    .cube-bottom {{transform:rotateX(-90deg) translateZ(25px);}}
-    .cube-orbit {{position:absolute; inset:8px 5px; border:1px solid color-mix(in srgb, {accent2} 55%, transparent);
-       border-radius:50%; transform:rotate(-25deg) rotateX(62deg);}}
-    @keyframes cubeTurn {{from {{transform:rotateX(-25deg) rotateY(0deg);}} to {{transform:rotateX(-25deg) rotateY(360deg);}}}}
+    .solar-system {{position:relative; width:156px; height:122px; margin:0 auto .4rem; perspective:700px; transform-style:preserve-3d;}}
+    .sun {{position:absolute; width:26px; height:26px; left:65px; top:47px; z-index:4; border-radius:50%;
+       background:radial-gradient(circle at 32% 28%, #FFF7C7 0 8%, #FFE18A 18%, #F2A65A 54%, #B65A8C 100%);
+       box-shadow:0 0 12px #F6BB74, 0 0 28px color-mix(in srgb, {warm} 75%, transparent), 0 0 45px color-mix(in srgb, {accent2} 45%, transparent);}}
+    .solar-orbit {{position:absolute; left:50%; top:50%; border:1px solid color-mix(in srgb, {accent} 46%, transparent);
+       border-radius:50%; transform-style:preserve-3d; transform:translate(-50%,-50%) rotateX(66deg) rotateZ(-20deg);}}
+    .orbit-one {{width:58px; height:38px; animation:orbitOne 9s linear infinite;}}
+    .orbit-two {{width:96px; height:64px; animation:orbitTwo 15s linear infinite;}}
+    .orbit-three {{width:139px; height:91px; animation:orbitThree 22s linear infinite;}}
+    .planet {{position:absolute; display:block; border-radius:50%; top:50%; left:100%; transform:translate(-50%,-50%);
+       box-shadow:inset -3px -3px 5px rgba(20,8,35,.55), inset 2px 2px 4px rgba(255,255,255,.7), 0 0 9px color-mix(in srgb, {accent} 40%, transparent); cursor:pointer;}}
+    .planet:after {{content:attr(data-label); position:absolute; left:50%; top:-22px; transform:translate(-50%,-3px);
+       padding:2px 5px; white-space:nowrap; border:1px solid {line}; background:{panel}; color:{fg};
+       font:9px 'Courier New',monospace; letter-spacing:.04em; opacity:0; transition:opacity .18s ease, transform .18s ease; pointer-events:none;}}
+    .planet:hover {{filter:brightness(1.25); box-shadow:0 0 15px color-mix(in srgb, {accent} 80%, transparent);}}
+    .planet:hover:after {{opacity:1; transform:translate(-50%,0);}}
+    .planet-a {{width:7px;height:7px;background:linear-gradient(135deg,#F8D59B,#B96C58);}}
+    .planet-b {{width:10px;height:10px;background:linear-gradient(135deg,#E9C7FF,#A36BCA);}}
+    .planet-c {{width:13px;height:13px;background:linear-gradient(135deg,#B8E3FF,#4D79C7);}}
+    .planet-c:before {{content:"";position:absolute;inset:-3px -7px;border:1px solid color-mix(in srgb, {warm} 78%, transparent);border-radius:50%;transform:rotate(-18deg);}}
+    @keyframes orbitOne {{from {{transform:translate(-50%,-50%) rotateX(66deg) rotateZ(-20deg);}} to {{transform:translate(-50%,-50%) rotateX(66deg) rotateZ(340deg);}}}}
+    @keyframes orbitTwo {{from {{transform:translate(-50%,-50%) rotateX(66deg) rotateZ(22deg);}} to {{transform:translate(-50%,-50%) rotateX(66deg) rotateZ(382deg);}}}}
+    @keyframes orbitThree {{from {{transform:translate(-50%,-50%) rotateX(66deg) rotateZ(-45deg);}} to {{transform:translate(-50%,-50%) rotateX(66deg) rotateZ(315deg);}}}}
     .eyebrow {{font: .72rem 'Courier New',monospace; letter-spacing:.16em; text-transform:uppercase; color:{warm}; font-weight:700;}}
     .hero h1 {{font: 3rem Georgia,serif; letter-spacing:-.06em; margin:.35rem 0 .25rem; color:{fg};}}
     .wordmark-slash {{color:{warm}; font-weight:400; padding:0 .08em;}}
     .hero p {{font-size:1rem; color:{muted}; max-width:650px; margin:0;}}
     .badge {{display:inline-flex; align-items:center; border:1px solid {line}; padding:.34rem .55rem;
        color:{muted}; font: .73rem 'Courier New',monospace; margin:.9rem .35rem 0 0; background:{panel2};}}
-    .surface {{border:1px solid {line}; border-left:3px solid {warm}; border-radius:3px; background:linear-gradient(145deg, {panel}, {panel2}); padding:1rem 1.15rem; box-shadow:3px 3px 0 color-mix(in srgb, {accent2} 14%, {bg});}}
-    .info-card {{height:100%; border:1px solid {line}; border-top:2px solid {accent}; border-radius:3px; background:linear-gradient(145deg, {panel}, {panel2}); padding:1rem 1.05rem; box-shadow:3px 3px 0 color-mix(in srgb, {accent2} 14%, {bg});}}
+    .surface {{border:1px solid {line}; border-left:3px solid {warm}; border-radius:3px; background:linear-gradient(145deg, {panel}, {panel2}); padding:1rem 1.15rem; box-shadow:3px 3px 0 color-mix(in srgb, {accent2} 14%, {bg}); transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}}
+    .info-card {{height:100%; border:1px solid {line}; border-top:2px solid {accent}; border-radius:3px; background:linear-gradient(145deg, {panel}, {panel2}); padding:1rem 1.05rem; box-shadow:3px 3px 0 color-mix(in srgb, {accent2} 14%, {bg}); transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}}
+    .surface:hover, .info-card:hover {{transform:translateY(-3px); border-color:{accent}; box-shadow:5px 6px 0 color-mix(in srgb, {accent2} 22%, {bg});}}
     .info-card h4 {{margin:.1rem 0 .35rem; font-size:1rem; color:{fg};}}
     .info-card p {{font-size:.9rem; color:{muted}; margin:0;}}
     .micro {{font-size:.78rem; color:{muted};}}
@@ -82,15 +98,31 @@ st.markdown(
     [data-testid="stWidgetLabel"], [data-testid="stRadio"] label,
     [data-testid="stRadio"] p, [data-testid="stTabs"] button,
     [data-testid="stSelectbox"] label {{color:{fg} !important;}}
-    div[data-testid="stTabs"] button {{font-weight:600; font-family:'Courier New',monospace; font-size:.82rem;}}
+    div[data-testid="stTabs"] button {{font-weight:600; font-family:'Courier New',monospace; font-size:.82rem; transition:transform .16s ease, color .16s ease;}}
+    div[data-testid="stTabs"] button:hover {{transform:translateY(-2px); color:{accent} !important;}}
     div[data-testid="stTabs"] [aria-selected="true"] {{color:{accent} !important;}}
     div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {{background-color:{accent} !important;}}
     div[data-testid="stRadio"] input[type="radio"] {{accent-color:{accent} !important;}}
     textarea, input:not([type="radio"]), [data-baseweb="select"] > div {{
        background:{panel} !important; color:{fg} !important; border-color:{line} !important; border-radius:3px !important;}}
     textarea::placeholder, input::placeholder {{color:{muted} !important; opacity:.85;}}
-    @media (prefers-reduced-motion: reduce) {{.cube {{animation:none;}}}}
-    @media (max-width:680px) {{.hero {{gap:.8rem; padding:1.2rem;}} .hero-mark {{min-width:80px; width:80px; padding-left:.7rem;}} .hero-mark strong {{font-size:2rem;}} .hero h1 {{font-size:2.3rem;}} .cube-wrap {{transform:scale(.78); transform-origin:center; margin-bottom:-.4rem;}}}}
+    @media (prefers-reduced-motion: reduce) {{.solar-orbit {{animation:none;}} .surface, .info-card, div[data-testid="stTabs"] button {{transition:none;}}}}
+    @media (max-width:680px) {{
+       .block-container {{padding:1rem .85rem 3rem;}}
+       .hero {{flex-direction:column; gap:.6rem; padding:1.15rem;}}
+       .hero-mark {{width:100%; min-width:0; flex-direction:row; align-items:center; justify-content:flex-start; gap:.8rem; border-left:0; border-top:1px solid {line}; padding:.4rem 0 0;}}
+       .hero-mark strong {{font-size:1.9rem; margin:0;}}
+       .hero h1 {{font-size:2.35rem;}}
+       .hero p {{font-size:.95rem;}}
+       .solar-system {{width:130px; height:108px; transform:scale(.84); transform-origin:center; margin:-.2rem 0;}}
+       div[data-testid="stTabs"] [role="tablist"] {{gap:.25rem; overflow-x:auto; scrollbar-width:thin;}}
+       div[data-testid="stTabs"] button {{flex:0 0 auto; white-space:nowrap; font-size:.74rem; padding:.45rem .55rem;}}
+       div[data-testid="stHorizontalBlock"] {{flex-wrap:wrap; gap:.65rem;}}
+       div[data-testid="stHorizontalBlock"] > div[data-testid="column"] {{flex:1 1 100% !important; min-width:100% !important;}}
+       [data-testid="stMetric"] {{padding:.8rem;}}
+       .badge {{font-size:.64rem; padding:.3rem .4rem; margin-top:.55rem;}}
+       .surface, .info-card {{padding:.85rem;}}
+    }}
     </style>
     """,
     unsafe_allow_html=True,
@@ -103,10 +135,11 @@ st.markdown(
     <p>Read the signals. Check the source. Make your own call.</p>
     <span class="badge">{'●  MODEL ON · ENGLISH' if model_ready else '○  MODEL UNAVAILABLE'}</span>
     <span class="badge">⌘  HI / MR · PHRASE RULES</span></div>
-    <div class="hero-mark"><div class="cube-wrap" aria-hidden="true"><div class="cube-orbit"></div><div class="cube">
-    <i class="cube-face cube-front"></i><i class="cube-face cube-back"></i><i class="cube-face cube-right"></i>
-    <i class="cube-face cube-left"></i><i class="cube-face cube-top"></i><i class="cube-face cube-bottom"></i>
-    </div></div><strong>01</strong>JOB OFFER<br>FIELD NOTES</div></div>""",
+    <div class="hero-mark"><div class="solar-system" aria-label="Decorative animated solar system">
+    <div class="sun"></div><div class="solar-orbit orbit-one"><span class="planet planet-a" data-label="Mercury"></span></div>
+    <div class="solar-orbit orbit-two"><span class="planet planet-b" data-label="Venus"></span></div>
+    <div class="solar-orbit orbit-three"><span class="planet planet-c" data-label="Earth"></span></div>
+    </div><strong>01</strong>JOB OFFER<br>FIELD NOTES</div></div>""",
     unsafe_allow_html=True,
 )
 st.caption("An extra pair of eyes on the wording. It cannot verify an employer or certify an offer as genuine.")
