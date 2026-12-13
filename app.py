@@ -25,38 +25,39 @@ def load_model(path: str, modified: float):
 theme = st.radio("Appearance", ["Dark", "Light"], horizontal=True, index=0, key="appearance")
 dark = theme == "Dark"
 if dark:
-    bg, panel, panel2, fg, muted, line = "#090B10", "#11151D", "#171D27", "#F5F7FA", "#A4ADBB", "#283140"
-    accent = "#A9C7FF"
+    bg, panel, panel2, fg, muted, line = "#131715", "#1A201D", "#222A25", "#F1EEE5", "#A9B0A6", "#39423C"
+    accent, warm = "#D7F06A", "#E8B980"
 else:
-    bg, panel, panel2, fg, muted, line = "#F5F6F8", "#FFFFFF", "#F0F2F5", "#17191D", "#656D78", "#DCE0E6"
-    accent = "#275DAD"
+    bg, panel, panel2, fg, muted, line = "#F3F0E7", "#FBF9F2", "#E9E5D9", "#202720", "#657066", "#D6D1C3"
+    accent, warm = "#4D6419", "#A85D35"
 
 st.markdown(
     f"""
     <style>
     :root {{ color-scheme: {'dark' if dark else 'light'}; }}
     [data-testid="stAppViewContainer"], [data-testid="stHeader"] {{background:{bg}; color:{fg};}}
-    [data-testid="stAppViewContainer"] {{background-image:radial-gradient(ellipse at 50% -25%, {'#1A2B43' if dark else '#E5ECF7'} 0%, {bg} 52%);}}
+    [data-testid="stAppViewContainer"] {{background:{bg};}}
     [data-testid="stHeader"] {{background:transparent;}}
-    .block-container {{max-width:1180px; padding-top:1.2rem; padding-bottom:4rem;}}
-    .hero {{position:relative; overflow:hidden; border:1px solid {line}; border-radius:26px;
-       padding:2rem 2.1rem; margin:.35rem 0 1rem;
-       background:linear-gradient(135deg, {panel} 15%, {'#172438' if dark else '#EDF3FC'} 100%);
-       box-shadow:0 24px 70px rgba(0,0,0,{'0.24' if dark else '0.07'});}}
-    .hero:after {{content:""; position:absolute; width:290px; height:290px; border-radius:50%;
-       border:1px solid {'#324762' if dark else '#CFD9E9'}; right:-90px; top:-145px;
-       box-shadow:0 0 0 28px {'rgba(169,199,255,.035)' if dark else 'rgba(39,93,173,.03)'}, 0 0 0 58px {'rgba(169,199,255,.025)' if dark else 'rgba(39,93,173,.02)'};}}
-    .eyebrow {{font-size:.72rem; letter-spacing:.17em; text-transform:uppercase; color:{accent}; font-weight:750;}}
-    .hero h1 {{font-size:2.65rem; letter-spacing:-.055em; margin:.28rem 0 .35rem; color:{fg};}}
-    .hero p {{font-size:1.02rem; color:{muted}; max-width:720px; margin:0;}}
-    .badge {{display:inline-flex; align-items:center; border:1px solid {line}; border-radius:999px; padding:.36rem .72rem;
-       color:{muted}; font-size:.78rem; margin:.95rem .35rem 0 0; background:{panel};}}
-    .surface {{border:1px solid {line}; border-radius:18px; background:{panel}; padding:1rem 1.15rem;}}
-    .info-card {{height:100%; border:1px solid {line}; border-radius:16px; background:{panel}; padding:1rem 1.05rem;}}
+    .block-container {{max-width:1120px; padding-top:1rem; padding-bottom:4rem;}}
+    .hero {{position:relative; display:flex; align-items:stretch; gap:2rem; overflow:hidden;
+       border:1px solid {line}; border-top:5px solid {accent}; border-radius:3px;
+       padding:1.65rem 1.8rem; margin:.35rem 0 1rem; background:{panel}; box-shadow:7px 7px 0 {panel2};}}
+    .hero-copy {{flex:1; min-width:0;}}
+    .hero-mark {{width:180px; min-width:150px; border-left:1px solid {line}; padding:1rem 0 1rem 1.4rem;
+       display:flex; flex-direction:column; justify-content:center; color:{muted}; font: .74rem 'Courier New', monospace; letter-spacing:.08em;}}
+    .hero-mark strong {{font: 2.8rem Georgia,serif; letter-spacing:-.07em; color:{accent}; display:block; margin-bottom:.35rem;}}
+    .eyebrow {{font: .72rem 'Courier New',monospace; letter-spacing:.16em; text-transform:uppercase; color:{warm}; font-weight:700;}}
+    .hero h1 {{font: 3rem Georgia,serif; letter-spacing:-.06em; margin:.35rem 0 .25rem; color:{fg};}}
+    .wordmark-slash {{color:{warm}; font-weight:400; padding:0 .08em;}}
+    .hero p {{font-size:1rem; color:{muted}; max-width:650px; margin:0;}}
+    .badge {{display:inline-flex; align-items:center; border:1px solid {line}; padding:.34rem .55rem;
+       color:{muted}; font: .73rem 'Courier New',monospace; margin:.9rem .35rem 0 0; background:{panel2};}}
+    .surface {{border:1px solid {line}; border-left:3px solid {warm}; border-radius:3px; background:{panel}; padding:1rem 1.15rem;}}
+    .info-card {{height:100%; border:1px solid {line}; border-top:2px solid {accent}; border-radius:3px; background:{panel}; padding:1rem 1.05rem;}}
     .info-card h4 {{margin:.1rem 0 .35rem; font-size:1rem; color:{fg};}}
     .info-card p {{font-size:.9rem; color:{muted}; margin:0;}}
     .micro {{font-size:.78rem; color:{muted};}}
-    [data-testid="stMetric"] {{border:1px solid {line}; background:{panel}; border-radius:16px; padding:1rem 1.1rem;}}
+    [data-testid="stMetric"] {{border:1px solid {line}; border-left:3px solid {accent}; background:{panel}; border-radius:3px; padding:1rem 1.1rem;}}
     [data-testid="stMetricLabel"] {{color:{muted};}}
     div[data-testid="stProgress"] > div > div {{background:{accent};}}
     .score-track {{height:10px; border-radius:99px; background:{panel2}; border:1px solid {line}; overflow:hidden; margin:.5rem 0 .8rem;}}
@@ -65,9 +66,10 @@ st.markdown(
     [data-testid="stWidgetLabel"], [data-testid="stRadio"] label,
     [data-testid="stRadio"] p, [data-testid="stTabs"] button,
     [data-testid="stSelectbox"] label {{color:{fg} !important;}}
-    div[data-testid="stTabs"] button {{font-weight:600;}}
+    div[data-testid="stTabs"] button {{font-weight:600; font-family:'Courier New',monospace; font-size:.82rem;}}
     div[data-testid="stTabs"] [aria-selected="true"] {{color:{accent} !important;}}
     textarea {{border-radius:14px !important;}}
+    @media (max-width:680px) {{.hero {{gap:.8rem; padding:1.2rem;}} .hero-mark {{min-width:80px; width:80px; padding-left:.7rem;}} .hero-mark strong {{font-size:2rem;}} .hero h1 {{font-size:2.3rem;}}}}
     </style>
     """,
     unsafe_allow_html=True,
@@ -75,14 +77,15 @@ st.markdown(
 
 model_ready = ARTIFACT.exists()
 st.markdown(
-    f"""<div class="hero"><div class="eyebrow">✦ &nbsp; Student research prototype</div>
-    <h1>🛡️ OfferCheck</h1>
-    <p>A calmer way to review suspicious job offers. Screen the wording, understand the signals, then verify independently.</p>
-    <span class="badge">{'● &nbsp; English model ready' if model_ready else '○ &nbsp; English model unavailable'}</span>
-    <span class="badge">⌘ &nbsp; Hindi and Marathi use phrase rules</span></div>""",
+    f"""<div class="hero"><div class="hero-copy"><div class="eyebrow">Employment safety &nbsp; / &nbsp; field guide 001</div>
+    <h1>Offer<span class="wordmark-slash">/</span>Check</h1>
+    <p>Read the signals. Check the source. Make your own call.</p>
+    <span class="badge">{'●  MODEL ON · ENGLISH' if model_ready else '○  MODEL UNAVAILABLE'}</span>
+    <span class="badge">⌘  HI / MR · PHRASE RULES</span></div>
+    <div class="hero-mark"><strong>01</strong>JOB OFFER<br>FIELD NOTES</div></div>""",
     unsafe_allow_html=True,
 )
-st.caption("A screening aid, never a guarantee that an employer or offer is genuine.")
+st.caption("An extra pair of eyes on the wording. It cannot verify an employer or certify an offer as genuine.")
 
 tab_check, tab_languages, tab_guide, tab_practice, tab_about = st.tabs(
     ["⌕  Check offer", "文  Language rules", "✦  Safety guide", "◉  Practice", "ⓘ  About"]
