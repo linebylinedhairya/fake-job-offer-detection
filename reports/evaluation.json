@@ -1,0 +1,296 @@
+{
+  "raw_rows": 17880,
+  "rows_after_deduplication": 17472,
+  "rows_removed_invalid_empty_conflicting_or_duplicate": 408,
+  "conflicting_text_groups_removed": 0,
+  "class_counts_after_deduplication": {
+    "0": 16617,
+    "1": 855
+  },
+  "test_rows": 3495,
+  "validation_rows": 2796,
+  "results": [
+    {
+      "name": "Logistic Regression",
+      "threshold": 0.12011311666468064,
+      "validation_fake_f1": 0.7896678966784668,
+      "fake_precision": 0.8176470588235294,
+      "fake_recall": 0.8128654970760234,
+      "fake_f1": 0.8152492668621701,
+      "average_precision": 0.8786089465318172,
+      "confusion_matrix": [
+        [
+          3293,
+          31
+        ],
+        [
+          32,
+          139
+        ]
+      ],
+      "classification_report": {
+        "real": {
+          "precision": 0.990375939849624,
+          "recall": 0.9906738868832732,
+          "f1-score": 0.9905248909610468,
+          "support": 3324.0
+        },
+        "fake": {
+          "precision": 0.8176470588235294,
+          "recall": 0.8128654970760234,
+          "f1-score": 0.8152492668621701,
+          "support": 171.0
+        },
+        "accuracy": 0.9819742489270387,
+        "macro avg": {
+          "precision": 0.9040114993365767,
+          "recall": 0.9017696919796483,
+          "f1-score": 0.9028870789116085,
+          "support": 3495.0
+        },
+        "weighted avg": {
+          "precision": 0.9819248272157293,
+          "recall": 0.9819742489270387,
+          "f1-score": 0.981949173730458,
+          "support": 3495.0
+        }
+      },
+      "threshold_0_5_confusion_matrix": [
+        [
+          3324,
+          0
+        ],
+        [
+          123,
+          48
+        ]
+      ]
+    },
+    {
+      "name": "Naive Bayes",
+      "threshold": 6.375263778183578e-05,
+      "validation_fake_f1": 0.5284280936449884,
+      "fake_precision": 0.42487046632124353,
+      "fake_recall": 0.47953216374269003,
+      "fake_f1": 0.45054945054945056,
+      "average_precision": 0.40367069489389257,
+      "confusion_matrix": [
+        [
+          3213,
+          111
+        ],
+        [
+          89,
+          82
+        ]
+      ],
+      "classification_report": {
+        "real": {
+          "precision": 0.973046638400969,
+          "recall": 0.9666064981949458,
+          "f1-score": 0.9698158768487776,
+          "support": 3324.0
+        },
+        "fake": {
+          "precision": 0.42487046632124353,
+          "recall": 0.47953216374269003,
+          "f1-score": 0.45054945054945056,
+          "support": 171.0
+        },
+        "accuracy": 0.9427753934191703,
+        "macro avg": {
+          "precision": 0.6989585523611063,
+          "recall": 0.7230693309688179,
+          "f1-score": 0.7101826636991141,
+          "support": 3495.0
+        },
+        "weighted avg": {
+          "precision": 0.9462260016554375,
+          "recall": 0.9427753934191703,
+          "f1-score": 0.9444097083517289,
+          "support": 3495.0
+        }
+      },
+      "threshold_0_5_confusion_matrix": [
+        [
+          3315,
+          9
+        ],
+        [
+          155,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "Random Forest",
+      "threshold": 0.5215047319478038,
+      "validation_fake_f1": 0.7888446215134484,
+      "fake_precision": 0.8344827586206897,
+      "fake_recall": 0.7076023391812866,
+      "fake_f1": 0.7658227848101266,
+      "average_precision": 0.8420427566648381,
+      "confusion_matrix": [
+        [
+          3300,
+          24
+        ],
+        [
+          50,
+          121
+        ]
+      ],
+      "classification_report": {
+        "real": {
+          "precision": 0.9850746268656716,
+          "recall": 0.9927797833935018,
+          "f1-score": 0.9889121965837578,
+          "support": 3324.0
+        },
+        "fake": {
+          "precision": 0.8344827586206897,
+          "recall": 0.7076023391812866,
+          "f1-score": 0.7658227848101266,
+          "support": 171.0
+        },
+        "accuracy": 0.978826895565093,
+        "macro avg": {
+          "precision": 0.9097786927431806,
+          "recall": 0.8501910612873942,
+          "f1-score": 0.8773674906969422,
+          "support": 3495.0
+        },
+        "weighted avg": {
+          "precision": 0.9777066127111961,
+          "recall": 0.978826895565093,
+          "f1-score": 0.9779970923167218,
+          "support": 3495.0
+        }
+      },
+      "threshold_0_5_confusion_matrix": [
+        [
+          3294,
+          30
+        ],
+        [
+          47,
+          124
+        ]
+      ]
+    },
+    {
+      "name": "Logistic Regression (class weights)",
+      "threshold": 0.6229369505511624,
+      "validation_fake_f1": 0.8185328185323202,
+      "fake_precision": 0.9305555555555556,
+      "fake_recall": 0.783625730994152,
+      "fake_f1": 0.8507936507936508,
+      "average_precision": 0.8972942269858356,
+      "confusion_matrix": [
+        [
+          3314,
+          10
+        ],
+        [
+          37,
+          134
+        ]
+      ],
+      "classification_report": {
+        "real": {
+          "precision": 0.9889585198448224,
+          "recall": 0.9969915764139591,
+          "f1-score": 0.9929588014981273,
+          "support": 3324.0
+        },
+        "fake": {
+          "precision": 0.9305555555555556,
+          "recall": 0.783625730994152,
+          "f1-score": 0.8507936507936508,
+          "support": 171.0
+        },
+        "accuracy": 0.986552217453505,
+        "macro avg": {
+          "precision": 0.9597570377001889,
+          "recall": 0.8903086537040555,
+          "f1-score": 0.921876226145889,
+          "support": 3495.0
+        },
+        "weighted avg": {
+          "precision": 0.9861010357551329,
+          "recall": 0.986552217453505,
+          "f1-score": 0.9860030816782518,
+          "support": 3495.0
+        }
+      },
+      "threshold_0_5_confusion_matrix": [
+        [
+          3291,
+          33
+        ],
+        [
+          26,
+          145
+        ]
+      ]
+    },
+    {
+      "name": "Logistic Regression (random oversampling)",
+      "threshold": 0.49343118452191825,
+      "validation_fake_f1": 0.8327137546463403,
+      "fake_precision": 0.8562874251497006,
+      "fake_recall": 0.8362573099415205,
+      "fake_f1": 0.8461538461538461,
+      "average_precision": 0.9008232707009619,
+      "confusion_matrix": [
+        [
+          3300,
+          24
+        ],
+        [
+          28,
+          143
+        ]
+      ],
+      "classification_report": {
+        "real": {
+          "precision": 0.9915865384615384,
+          "recall": 0.9927797833935018,
+          "f1-score": 0.9921828021647625,
+          "support": 3324.0
+        },
+        "fake": {
+          "precision": 0.8562874251497006,
+          "recall": 0.8362573099415205,
+          "f1-score": 0.8461538461538461,
+          "support": 171.0
+        },
+        "accuracy": 0.9851216022889843,
+        "macro avg": {
+          "precision": 0.9239369818056196,
+          "recall": 0.9145185466675112,
+          "f1-score": 0.9191683241593043,
+          "support": 3495.0
+        },
+        "weighted avg": {
+          "precision": 0.9849667535183841,
+          "recall": 0.9851216022889843,
+          "f1-score": 0.9850380377934129,
+          "support": 3495.0
+        }
+      },
+      "threshold_0_5_confusion_matrix": [
+        [
+          3303,
+          21
+        ],
+        [
+          30,
+          141
+        ]
+      ]
+    }
+  ],
+  "selected_model_by_validation_fake_f1": "Logistic Regression (random oversampling)",
+  "warning": "Test metrics are shown for each predeclared experiment. The saved model is selected using validation fake F1, never test results."
+}
