@@ -297,9 +297,9 @@ with tab_extra:
             st.markdown("#### ✧  What this tool cannot determine")
             ai_col, harm_col = st.columns(2)
             with ai_col:
-                st.markdown("<div class='info-card'><h4>✧ AI-written text</h4><p>Not assessed. This project has no AI-authorship detector. Text alone cannot reliably prove who wrote a posting, and a guess could wrongly flag genuine writing.</p></div>", unsafe_allow_html=True)
+                st.markdown("<div class='info-card'><h4>✧ AI-writing signal</h4><p>An experimental English classifier is available under Extra checks. It can be wrong and does not prove authorship; never use it to accuse someone or make a consequential decision.</p></div>", unsafe_allow_html=True)
             with harm_col:
-                st.markdown("<div class='info-card'><h4>♡ Physical or lethal danger</h4><p>Not assessed. The model predicts EMSCAD fraud labels; it cannot estimate physical injury or whether a situation is life-threatening. If you face an immediate threat, contact local emergency services.</p></div>", unsafe_allow_html=True)
+                st.markdown("<div class='info-card'><h4>♡ Physical-safety wording</h4><p>The Extra checks tab can flag a few explicit phrases. It does not assess real-world danger, lethality, injury severity, or whether a location is safe. Contact local emergency services for immediate danger.</p></div>", unsafe_allow_html=True)
 
 with tab_languages:
     st.subheader("Hindi, Marathi & Hinglish phrase checks")
@@ -358,8 +358,6 @@ with tab_about:
     st.markdown("""
     - **English model:** TF-IDF with Logistic Regression, trained on EMSCAD.
     - **Language rules:** small Hindi, Marathi, and Hinglish phrase lists; no multilingual model.
-    - **AI-writing check:** an experimental English classifier whose class scores can be wrong and do not prove authorship.
-    - **Physical-safety check:** explicit phrase rules only; it cannot estimate real-world danger or injury severity.
     - **AI-writing signal:** an experimental English classifier is available under Extra text checks. Its class scores can be wrong and do not prove authorship.
     - **Physical-safety wording:** transparent phrase rules are available under Extra text checks. They cannot estimate real-world danger or injury severity.
     """)
