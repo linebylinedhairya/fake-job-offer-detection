@@ -99,16 +99,20 @@ st.markdown(
     [data-testid="stRadio"] p, [data-testid="stTabs"] button,
     [data-testid="stSelectbox"] label {{color:{fg} !important;}}
     div[data-testid="stTabs"] button {{font-weight:600; font-family:'Courier New',monospace; font-size:.82rem; transition:transform .16s ease, color .16s ease;}}
-    div[data-testid="stTabs"] button:hover {{transform:translateY(-2px); color:{accent} !important;}}
+    div[data-testid="stTabs"] button:hover {{transform:translateY(-4px) scale(1.025); color:{accent} !important;
+       background:{panel2} !important; box-shadow:0 7px 14px color-mix(in srgb, {accent2} 28%, transparent); z-index:3;}}
     div[data-testid="stTabs"] [aria-selected="true"] {{color:{accent} !important;}}
     div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {{background-color:{accent} !important;}}
     div[data-testid="stRadio"] input[type="radio"] {{accent-color:{accent} !important;}}
-    [data-baseweb="menu"] [role="option"], [role="option"] {{transition:transform .16s ease, background-color .16s ease, border-color .16s ease; border-left:2px solid transparent;}}
-    [data-baseweb="menu"] [role="option"]:hover, [role="option"]:hover {{transform:translateX(4px); background:{panel2} !important; border-left-color:{accent};}}
-    [data-testid="stRadio"] label {{transition:transform .16s ease, color .16s ease;}}
-    [data-testid="stRadio"] label:hover {{transform:translateY(-2px); color:{accent} !important;}}
-    .stButton > button {{transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;}}
-    .stButton > button:hover {{transform:translateY(-2px); box-shadow:0 5px 16px color-mix(in srgb, {accent2} 30%, transparent); border-color:{accent} !important;}}
+    [data-baseweb="menu"] [role="option"], [role="option"] {{position:relative; transition:transform .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease; border-left:2px solid transparent;}}
+    [data-baseweb="menu"] [role="option"]:hover, [role="option"]:hover,
+    [data-baseweb="menu"] [role="option"]:focus {{transform:translateY(-3px) translateX(3px) scale(1.015); background:{panel2} !important;
+       border-left-color:{accent}; box-shadow:0 6px 14px color-mix(in srgb, {accent2} 28%, transparent); z-index:4;}}
+    [data-testid="stRadio"] label {{display:inline-flex; position:relative; padding:.2rem .35rem; border:1px solid transparent; border-radius:5px; transition:transform .18s ease, color .18s ease, background-color .18s ease, box-shadow .18s ease;}}
+    [data-testid="stRadio"] label:hover {{transform:translateY(-4px) scale(1.025); color:{accent} !important; background:{panel2};
+       border-color:{line}; box-shadow:0 6px 14px color-mix(in srgb, {accent2} 26%, transparent); z-index:3;}}
+    .stButton > button {{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}}
+    .stButton > button:hover {{transform:translateY(-4px) scale(1.02); box-shadow:0 7px 16px color-mix(in srgb, {accent2} 35%, transparent); border-color:{accent} !important;}}
     textarea, input:not([type="radio"]), [data-baseweb="select"] > div {{
        background:{panel} !important; color:{fg} !important; border-color:{line} !important; border-radius:3px !important;}}
     textarea::placeholder, input::placeholder {{color:{muted} !important; opacity:.85;}}
