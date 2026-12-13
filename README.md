@@ -8,6 +8,7 @@ An explainable, leakage-aware end-semester project using the Employment Scam Aeg
 - After normalized exact-text duplicate removal, 17,472 of 17,880 rows remained (16,617 real, 855 fake; 408 removed, no conflicting-text groups).
 - The Streamlit demo is deployed at https://fake-job-offer-detection-jshr8elbdniumzu4imoryw.streamlit.app/ .
 - The saved model is selected by validation fake-class F1; test metrics below are held-out results and were not used to select the saved model.
+- The public repo contains the trained 7.7 MB model artifact and evaluation summary, but not the raw CSV.
 
 ## Setup (Windows PowerShell)
 
@@ -32,6 +33,16 @@ python -m src.train --data data/raw/fake_job_postings.csv
 
 The pipeline canonicalizes and removes exact duplicate postings before a stratified holdout split, fits TF-IDF only on training data, and evaluates Logistic Regression, Multinomial Naive Bayes, and Random Forest. It compares ordinary training, class-weighted Logistic Regression, and random oversampling of the training partition only. The test partition remains untouched. Outputs are saved under `artifacts/` and `reports/generated/`.
 
+### Generated synthetic job-posting experiment
+
+`src/generate_synthetic.py` creates a reproducible, balanced set of fictional job postings with scam and legitimate scenarios. These examples are supplementary and template-generated; they are not real-world evidence and do not replace EMSCAD. Generate them with:
+
+```powershell
+python -m src.generate_synthetic --per-class 800
+```
+
+To train with generated examples, use `src.tune` with `--synthetic-data data/synthetic/job_postings.csv`. The script first makes the fixed stratified EMSCAD train/validation/test split, then appends a capped number of generated examples to training only. Validation and test remain EMSCAD-only. Exact generated duplicates of any EMSCAD row are filtered. Compare the report's held-out metrics with the non-augmented run; keep the augmented model only if validation selection and held-out results justify it.
+
 Metrics include fake-class precision, recall, F1, average precision, and confusion matrices. A validation-selected threshold is reported separately from the default 0.5 threshold; threshold selection never uses the test set.
 
 ### Measured held-out results
@@ -46,7 +57,7 @@ After de-duplication, the fixed stratified split used 11,181 training, 2,796 val
 | Logistic Regression (class weights) | 0.931 | 0.784 | 0.851 | 0.897 | `[[3314, 10], [37, 134]]` |
 | Logistic Regression (random oversampling) | 0.856 | 0.836 | 0.846 | 0.901 | `[[3300, 24], [28, 143]]` |
 
-Validation selected the random-oversampling Logistic Regression model for the saved artifact. Its held-out test result is 0.856 precision, 0.836 recall, and 0.846 F1 for the fake class. This is one EMSCAD split, not evidence of current or multilingual scam detection. Reproduce the run with the command above; the full output is in `reports/generated/evaluation.json` locally.
+Validation selected the random-oversampling Logistic Regression model for the saved artifact. Its held-out test result is 0.856 precision, 0.836 recall, and 0.846 F1 for the fake class. This is one EMSCAD split, not evidence of current or multilingual scam detection. Reproduce the run with the command above; the full output is in `reports/evaluation.json`.
 
 ## Run the app
 
