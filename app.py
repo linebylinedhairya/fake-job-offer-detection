@@ -34,7 +34,7 @@ else:
 st.markdown(
     f"""
     <style>
-    :root {{ color-scheme: {'dark' if dark else 'light'}; }}
+    :root {{ color-scheme: {'dark' if dark else 'light'}; --primary-color:{accent}; --st-color-primary:{accent}; }}
     [data-testid="stAppViewContainer"], [data-testid="stHeader"] {{background:{bg}; color:{fg};}}
     [data-testid="stAppViewContainer"] {{background:{bg};}}
     [data-testid="stHeader"] {{background:transparent;}}
@@ -70,7 +70,9 @@ st.markdown(
     div[data-testid="stTabs"] [aria-selected="true"] {{color:{accent} !important;}}
     div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {{background-color:{accent} !important;}}
     div[data-testid="stRadio"] input[type="radio"] {{accent-color:{accent} !important;}}
-    textarea {{border-radius:3px !important;}}
+    textarea, input:not([type="radio"]), [data-baseweb="select"] > div {{
+       background:{panel} !important; color:{fg} !important; border-color:{line} !important; border-radius:3px !important;}}
+    textarea::placeholder, input::placeholder {{color:{muted} !important; opacity:.85;}}
     @media (max-width:680px) {{.hero {{gap:.8rem; padding:1.2rem;}} .hero-mark {{min-width:80px; width:80px; padding-left:.7rem;}} .hero-mark strong {{font-size:2rem;}} .hero h1 {{font-size:2.3rem;}}}}
     </style>
     """,
