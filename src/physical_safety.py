@@ -9,6 +9,10 @@ import re
 
 
 PHYSICAL_SAFETY_RULES: dict[str, list[str]] = {
+    "Self-harm or coercive threat wording": [
+        r"\b(?:kill|hurt|harm)\s+(?:yourself|urself|ur\s+self|u)\b",
+        r"\b(?:make|makes|made|will\s+make)\s+(?:you|u)\s+(?:kill|hurt|harm)\s+(?:yourself|urself|ur\s+self|u)\b",
+    ],
     "Threats or forced work": [
         r"\b(?:threaten(?:ed|ing)?|force(?:d)?\s+(?:you\s+)?to work|work against your will)\b",
         r"\b(?:harm(?:ed)?|hurt you)\b.{0,40}\b(?:if you refuse|if you leave|if you quit)\b",
