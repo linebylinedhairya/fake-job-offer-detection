@@ -61,8 +61,12 @@ st.markdown(
     div[data-testid="stProgress"] > div > div {{background:{accent};}}
     .score-track {{height:10px; border-radius:99px; background:{panel2}; border:1px solid {line}; overflow:hidden; margin:.5rem 0 .8rem;}}
     .score-fill {{height:100%; border-radius:99px; transition:width .25s ease;}}
+    [data-testid="stAppViewContainer"], [data-testid="stMarkdownContainer"],
+    [data-testid="stWidgetLabel"], [data-testid="stRadio"] label,
+    [data-testid="stRadio"] p, [data-testid="stTabs"] button,
+    [data-testid="stSelectbox"] label {{color:{fg} !important;}}
     div[data-testid="stTabs"] button {{font-weight:600;}}
-    div[data-testid="stTabs"] [aria-selected="true"] {{color:{accent};}}
+    div[data-testid="stTabs"] [aria-selected="true"] {{color:{accent} !important;}}
     textarea {{border-radius:14px !important;}}
     </style>
     """,
