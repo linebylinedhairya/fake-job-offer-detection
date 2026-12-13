@@ -103,6 +103,12 @@ st.markdown(
     div[data-testid="stTabs"] [aria-selected="true"] {{color:{accent} !important;}}
     div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {{background-color:{accent} !important;}}
     div[data-testid="stRadio"] input[type="radio"] {{accent-color:{accent} !important;}}
+    [data-baseweb="menu"] [role="option"], [role="option"] {{transition:transform .16s ease, background-color .16s ease, border-color .16s ease; border-left:2px solid transparent;}}
+    [data-baseweb="menu"] [role="option"]:hover, [role="option"]:hover {{transform:translateX(4px); background:{panel2} !important; border-left-color:{accent};}}
+    [data-testid="stRadio"] label {{transition:transform .16s ease, color .16s ease;}}
+    [data-testid="stRadio"] label:hover {{transform:translateY(-2px); color:{accent} !important;}}
+    .stButton > button {{transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;}}
+    .stButton > button:hover {{transform:translateY(-2px); box-shadow:0 5px 16px color-mix(in srgb, {accent2} 30%, transparent); border-color:{accent} !important;}}
     textarea, input:not([type="radio"]), [data-baseweb="select"] > div {{
        background:{panel} !important; color:{fg} !important; border-color:{line} !important; border-radius:3px !important;}}
     textarea::placeholder, input::placeholder {{color:{muted} !important; opacity:.85;}}
