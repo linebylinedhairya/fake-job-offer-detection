@@ -68,7 +68,9 @@ st.markdown(
     [data-testid="stSelectbox"] label {{color:{fg} !important;}}
     div[data-testid="stTabs"] button {{font-weight:600; font-family:'Courier New',monospace; font-size:.82rem;}}
     div[data-testid="stTabs"] [aria-selected="true"] {{color:{accent} !important;}}
-    textarea {{border-radius:14px !important;}}
+    div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {{background-color:{accent} !important;}}
+    div[data-testid="stRadio"] input[type="radio"] {{accent-color:{accent} !important;}}
+    textarea {{border-radius:3px !important;}}
     @media (max-width:680px) {{.hero {{gap:.8rem; padding:1.2rem;}} .hero-mark {{min-width:80px; width:80px; padding-left:.7rem;}} .hero-mark strong {{font-size:2rem;}} .hero h1 {{font-size:2.3rem;}}}}
     </style>
     """,
